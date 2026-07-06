@@ -107,6 +107,15 @@ app it films:
 - `serve` — optional; spawns your own vite (`dir` relative to the spec) on
   `port` and waits for it. Omit it and set a full `url` to capture an
   already-running server.
+  - `serve.command` — override the spawned command with an arbitrary one, so
+    projects that need `vite --mode examples` (or a non-vite dev server) can
+    still use `serve`. Give it as an argv array (robust) or a
+    whitespace-split string (no quoted args). The command owns all its flags:
+    it **must** bind to `serve.port` — and, for vite, include `--strictPort`
+    so a port clash fails loudly instead of drifting to another port.
+    Readiness is still waited on `http://localhost:<port>/`. `serve.dir` sets
+    the working directory. Example:
+    `{ "serve": { "dir": "..", "port": 5178, "command": ["vite","--mode","examples","--port","5178","--strictPort"] } }`.
 - `readyWhen` — CSS selector marking the app as loaded. Set it from plain
   code after your first render, **not** inside rAF (under the virtual
   clock, rAF fires only on ticks, which start after readiness).
@@ -115,6 +124,13 @@ app it films:
   `clickAt` / `dblclickAt` / `moveTo` / `wheel` / `press` / `eval`;
   sustained `wheelPerFrame` + `until` for smooth zooms (discrete wheel
   events jank — controls apply the dolly instantly).
+- `eval` is **fire-and-forget**: the expression runs for its side effect and
+  its completion value is discarded. This is deliberate — under the virtual
+  clock the render loop is frozen between frames, so an awaited promise that
+  only resolves via animation (e.g. a param-ramp like
+  `rack.set('/x', 1, 400)`) would never settle and hang the capture. Return
+  values, promise or not, are ignored; you do not need to prefix with
+  `void`.
 
 ## Authoring loop
 
@@ -131,11 +147,20 @@ screenshot. Author the next action against those names, re-probe, repeat.
 | command | does |
 |---|---|
 | `showreel doctor` | adapter matrix under 3 flag sets — run first on any new machine |
-| `showreel probe <spec> [at]` | replay to `at`, dump registered targets + state screenshot |
-| `showreel capture <spec> [tag]` | frames, `out.mp4`, `contact.png`, determinism digest |
+| `showreel probe <spec> [at] [--out <dir>]` | replay to `at`, dump registered targets + state screenshot |
+| `showreel capture <spec> [tag] [--out <dir>]` | frames, `out.mp4`, `contact.png`, determinism digest |
 
-Output lands in `./out/` (gitignore it). Requires Chrome/Chromium
-(`CHROME_PATH` to override discovery) and `ffmpeg` on PATH.
+Output lands in `./out/` by default (gitignore it). Pass `--out <dir>` to
+write elsewhere — useful when specs live in a subdir but outputs should land
+at the repo root, so runs don't scatter `out/` folders wherever the CLI was
+invoked. Requires Chrome/Chromium (`CHROME_PATH` to override discovery) and
+`ffmpeg` on PATH.
+
+**Serialize captures per machine.** Run one capture (or probe) at a time on a
+given GPU. Concurrent captures sharing a single GPU intermittently get Chrome
+`SIGKILL`ed — the runs just die (digests are never corrupted, so a completed
+run is still bit-exact), but a parallel `capture-a & capture-b` will flake.
+Queue them.
 
 ## Example
 
