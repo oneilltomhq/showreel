@@ -58,7 +58,16 @@ export function createActionRunner(page, actions = []) {
       } else if (a.moveTo) await page.mouse.move(a.moveTo[0], a.moveTo[1]);
       else if (a.wheel) await page.mouse.wheel(0, a.wheel);
       else if (a.press) await page.keyboard.press(a.press);
-      else if (a.eval) await page.evaluate(a.eval);
+      else if (a.eval) {
+        // Eval actions are fire-and-forget side effects; the completion
+        // value is unused. Do NOT let page.evaluate await it: under the
+        // virtual clock the page's render loop is frozen between frames, so
+        // any promise the expression resolves via animation (e.g. a
+        // param-ramp API like rack.set(path, value, ms)) never settles and
+        // capture hangs forever with no error. `void (...)` discards the
+        // value so evaluate returns immediately.
+        await page.evaluate(`void (${a.eval})`);
+      }
     }
     for (let i = sustained.length - 1; i >= 0; i--) {
       const a = sustained[i];

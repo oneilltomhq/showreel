@@ -6,6 +6,9 @@
   "bin": {
     "showreel": "./bin/showreel.mjs"
   },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
   "exports": {
     ".": "./src/index.mjs",
     "./runtime": "./runtime/index.mjs"
