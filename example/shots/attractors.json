@@ -1,0 +1,18 @@
+{
+  "serve": { "dir": "..", "port": 5178 },
+  "url": "/attractors.html",
+  "readyWhen": "body[data-ready='1']",
+  "settle": 2,
+  "duration": 12,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "ui": "page",
+  "actions": [
+    { "at": 1.5, "moveToTarget": "attractor:2" },
+    { "at": 2.0, "wheelPerFrame": -28, "until": 4.5 },
+    { "at": 5.5, "call": "spinningStrength", "args": [6] },
+    { "at": 7.5, "call": "colors", "args": ["#00c8ff", "#ff4d6d"] },
+    { "at": 8.5, "wheelPerFrame": 22, "until": 10.5 }
+  ]
+}

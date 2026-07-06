@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>showreel example — compute attractors (WebGPU-only)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      canvas { display: block; }
+      #info {
+        position: fixed; top: 14px; left: 16px; pointer-events: none;
+        color: #dbe4f5; font: 13px/1.5 system-ui, sans-serif;
+      }
+      #info small { color: #8a94ab; }
+    </style>
+  </head>
+  <body>
+    <div id="info">
+      <b>compute attractors</b> · 262,144 particles<br />
+      <small>physics on GPU compute — needs a real WebGPU adapter</small>
+    </div>
+    <script type="module" src="/attractors.js"></script>
+  </body>
+</html>

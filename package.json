@@ -1,0 +1,22 @@
+{
+  "name": "@oneilltom/showreel",
+  "version": "0.1.0",
+  "description": "Deterministic headless capture of Three.js WebGPU apps. Install in your app, register named targets, script shots against them.",
+  "type": "module",
+  "bin": {
+    "showreel": "./bin/showreel.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./runtime": "./runtime/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "runtime"
+  ],
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "packageManager": "pnpm@10.15.0"
+}

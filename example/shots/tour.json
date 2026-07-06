@@ -1,0 +1,18 @@
+{
+  "serve": { "dir": "..", "port": 5178 },
+  "url": "/",
+  "readyWhen": "body[data-ready='1']",
+  "settle": 1.5,
+  "duration": 8,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "ui": "page",
+  "actions": [
+    { "at": 1.0, "moveToTarget": "node:beta" },
+    { "at": 2.0, "clickTarget": "node:beta" },
+    { "at": 3.2, "moveTo": [640, 360] },
+    { "at": 3.4, "wheelPerFrame": -35, "until": 5.2 },
+    { "at": 6.0, "clickTarget": "node:delta" }
+  ]
+}

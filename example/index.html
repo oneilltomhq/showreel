@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>showreel example — constellation</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0e14; overflow: hidden; }
+      canvas { display: block; }
+      #hover {
+        position: fixed; pointer-events: none; display: none;
+        background: rgba(20, 24, 34, 0.92); color: #dbe4f5;
+        font: 13px/1.4 system-ui, sans-serif; padding: 4px 9px;
+        border: 1px solid #2c344a; border-radius: 4px;
+      }
+      #detail {
+        position: fixed; top: 16px; right: 16px; width: 220px; display: none;
+        background: rgba(20, 24, 34, 0.92); color: #dbe4f5;
+        font: 13px/1.5 system-ui, sans-serif; padding: 12px 14px;
+        border: 1px solid #2c344a; border-radius: 6px;
+      }
+      #detail h3 { margin: 0 0 4px; font-size: 15px; }
+      #detail .meta { color: #8a94ab; }
+    </style>
+  </head>
+  <body>
+    <div id="hover"></div>
+    <div id="detail"></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
